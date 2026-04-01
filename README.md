@@ -1,105 +1,6 @@
 # OpenSkills CLI
 
-[English](#english) | [中文](#中文)
-
----
-
-## English
-
-### Overview
-
-OpenSkills CLI is a command-line tool for discovering, installing, and managing skills for Claude Code. It provides a centralized marketplace for sharing and distributing reusable AI capabilities.
-
-### Features
-
-- **Search Skills**: Find skills from the OpenSkills marketplace
-- **Install Skills**: Download and install skills to your project
-- **Auto-upgrade**: Keep your CLI and skills up to date
-- **Lock File**: Track installed skills with version control
-
-### Installation
-
-```bash
-curl -fsSL http://oss.openskills.cn/install.sh | bash
-```
-
-Or download and install manually:
-
-```bash
-curl -fsSL http://oss.openskills.cn/latest.tar.gz -o latest.tar.gz
-tar -xzf latest.tar.gz
-cd cli && bash install.sh
-```
-
-### Usage
-
-#### Search for skills
-
-```bash
-openskills search <keyword>
-```
-
-Example:
-```bash
-openskills search twitter
-openskills search 搜索
-```
-
-#### Install a skill
-
-```bash
-openskills install <skill-slug>
-```
-
-Example:
-```bash
-openskills install x-search
-```
-
-Skills are installed to `./skills/<skill-slug>/` in your current directory.
-
-#### Upgrade CLI
-
-```bash
-openskills upgrade
-```
-
-### Project Structure
-
-```
-openskillscli/
-├── cli/                    # CLI tool source code
-│   ├── skills_cli.py      # Main CLI implementation
-│   ├── skills_upgrade.py  # Self-upgrade functionality
-│   ├── install.sh         # Installation script
-│   ├── metadata.json      # API endpoints configuration
-│   └── version.json       # CLI version
-├── skills/                # Installed skills directory
-│   └── x-search/         # Example: X (Twitter) search skill
-├── tests/                 # Test suite
-├── scripts/              # Build and release scripts
-└── install.sh            # Quick install script
-```
-
-### How It Works
-
-1. **Search**: Query the OpenSkills API for available skills
-2. **Install**: Download skill packages (.zip) and extract to `./skills/`
-3. **Lock**: Record installed skills in `.skills_lock.json`
-4. **Load**: Claude Code automatically loads skills from `./skills/` directory
-
-### Configuration
-
-CLI configuration is stored in `~/.openskills/`:
-- `metadata.json`: API endpoints
-- `version.json`: Installed CLI version
-- `config.json`: User preferences
-
-### Requirements
-
-- Python 3.6+
-- curl (for installation)
-- Claude Code (to use installed skills)
+[中文](#中文) | [English](#english)
 
 ---
 
@@ -199,6 +100,105 @@ CLI 配置存储在 `~/.openskills/`：
 - Python 3.6+
 - curl（用于安装）
 - Claude Code（用于使用已安装的技能）
+
+---
+
+## English
+
+### Overview
+
+OpenSkills CLI is a command-line tool for discovering, installing, and managing skills for Claude Code. It provides a centralized marketplace for sharing and distributing reusable AI capabilities.
+
+### Features
+
+- **Search Skills**: Find skills from the OpenSkills marketplace
+- **Install Skills**: Download and install skills to your project
+- **Auto-upgrade**: Keep your CLI and skills up to date
+- **Lock File**: Track installed skills with version control
+
+### Installation
+
+```bash
+curl -fsSL http://oss.openskills.cn/install.sh | bash
+```
+
+Or download and install manually:
+
+```bash
+curl -fsSL http://oss.openskills.cn/latest.tar.gz -o latest.tar.gz
+tar -xzf latest.tar.gz
+cd cli && bash install.sh
+```
+
+### Usage
+
+#### Search for skills
+
+```bash
+openskills search <keyword>
+```
+
+Example:
+```bash
+openskills search twitter
+openskills search 搜索
+```
+
+#### Install a skill
+
+```bash
+openskills install <skill-slug>
+```
+
+Example:
+```bash
+openskills install x-search
+```
+
+Skills are installed to `./skills/<skill-slug>/` in your current directory.
+
+#### Upgrade CLI
+
+```bash
+openskills upgrade
+```
+
+### Project Structure
+
+```
+openskillscli/
+├── cli/                    # CLI tool source code
+│   ├── skills_cli.py      # Main CLI implementation
+│   ├── skills_upgrade.py  # Self-upgrade functionality
+│   ├── install.sh         # Installation script
+│   ├── metadata.json      # API endpoints configuration
+│   └── version.json       # CLI version
+├── skills/                # Installed skills directory
+│   └── x-search/         # Example: X (Twitter) search skill
+├── tests/                 # Test suite
+├── scripts/              # Build and release scripts
+└── install.sh            # Quick install script
+```
+
+### How It Works
+
+1. **Search**: Query the OpenSkills API for available skills
+2. **Install**: Download skill packages (.zip) and extract to `./skills/`
+3. **Lock**: Record installed skills in `.skills_lock.json`
+4. **Load**: Claude Code automatically loads skills from `./skills/` directory
+
+### Configuration
+
+CLI configuration is stored in `~/.openskills/`:
+- `metadata.json`: API endpoints
+- `version.json`: Installed CLI version
+- `config.json`: User preferences
+
+### Requirements
+
+- Python 3.6+
+- curl (for installation)
+- Claude Code (to use installed skills)
 
 ---
 
