@@ -1,0 +1,6 @@
+{
+  "skills_index_url": "https://api.openskills.cn/skills.json",
+  "skills_search_url": "https://api.openskills.cn/api/v1/search",
+  "skills_download_url_template": "http://oss.openskills.cn/skills/{slug}.zip",
+  "self_update_manifest_url": "http://oss.openskills.cn/version.json"
+}
